@@ -4,8 +4,7 @@ class Region(models.Model):
     name = models.CharField("Name of the Region", max_length=100)
 
     class Meta:
-        verbose_name = "Regions"
-        verbose_name_plural = "Regions"
+        verbose_name = "Region"
 
     def __str__(self):
         return self.name
@@ -21,12 +20,10 @@ class Hotel(models.Model):
     email = models.EmailField()
     link = models.URLField(blank=True)
     min_price = models.DecimalField("Minimal price of staying per day(in soms)", max_digits=20, decimal_places=2)
-    working_hours = models.SlugField("Working hours")
-    created_at = models.DateTimeField(auto_now=True)
+    working_hours = models.TextField("Working hours")
 
     class Meta:
         verbose_name = "Hotel"
-        verbose_name_plural = "Hotels"
 
     def __str__(self):
         return self.name
@@ -62,13 +59,13 @@ class Phone(models.Model):
     def __str__(self):
         return self.phone_number
 
-class Photo(models.Model):
+class Image(models.Model):
     hotel = models.ForeignKey(
         Hotel,
         on_delete=models.PROTECT,
         related_name="photos"
     )
-    photos = models.ImageField(upload_to="hotels/")
+    images = models.ImageField(upload_to="hotels/")
     caption = models.CharField("Caption:", max_length=30)
 
     def __str__(self):
