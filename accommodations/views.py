@@ -1,7 +1,7 @@
 from rest_framework.generics import ListAPIView, RetrieveAPIView, ListCreateAPIView
 
-from .serializers import HotelSerializer
-from .models import Hotel
+from .serializers import HotelSerializer, RegionSerializer
+from .models import Hotel, Region
 
 class HotelsListView(ListAPIView):
     queryset = Hotel.objects.all()
@@ -14,3 +14,7 @@ class ViewOneHotel(RetrieveAPIView):
 class HotelsListCreateView(ListCreateAPIView):
     queryset = Hotel.objects.all()
     serializer_class = HotelSerializer
+
+class RegionListView(ListAPIView):
+    queryset = Region.objects.all()
+    serializer_class = RegionSerializer
