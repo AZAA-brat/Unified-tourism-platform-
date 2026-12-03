@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Hotel, Region, Address, Phone
+from .models import Hotel, Region, Address, Phone, Image
 
 class RegionSerializer(serializers.ModelSerializer):
     class Meta:
@@ -16,11 +16,17 @@ class PhoneSerializer(serializers.ModelSerializer):
         model = Phone
         fields = "__all__"
 
+class ImageSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Image
+        fields = "__all__"
+
 class HotelSerializer(serializers.ModelSerializer):
     region = RegionSerializer(read_only=True)
     region_id = serializers.PrimaryKeyRelatedField(queryset=Region.objects.all(), source="region")
     address = AddressSerializer(many=True, read_only=True)
     phones = PhoneSerializer(many=True, read_only=True)
+    photos = ImageSerializer(many=True, read_only=True)
     class Meta:
         model = Hotel
         fields = "__all__"
