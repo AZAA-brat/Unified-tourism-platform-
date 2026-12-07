@@ -31,7 +31,7 @@ class Hotel(models.Model):
 class Address(models.Model):
     hotel = models.ForeignKey(
         Hotel,
-        on_delete=models.PROTECT,
+        on_delete=models.CASCADE,
         related_name="address"
     )
     address = models.CharField("Address:", max_length=100)
@@ -50,7 +50,7 @@ class Phone(models.Model):
     ]
     hotel = models.ForeignKey(
         Hotel,
-        on_delete=models.PROTECT,
+        on_delete=models.CASCADE,
         related_name="phones"
     )
     label = models.CharField(max_length=30, choices=LABELS)
@@ -62,7 +62,7 @@ class Phone(models.Model):
 class Image(models.Model):
     hotel = models.ForeignKey(
         Hotel,
-        on_delete=models.PROTECT,
+        on_delete=models.CASCADE,
         related_name="photos"
     )
     images = models.ImageField(upload_to="hotels/")
