@@ -18,10 +18,9 @@ class Hotel(models.Model):
     name = models.CharField("Name of the hotel", max_length=100)
     description = models.TextField("Description")
     email = models.EmailField()
-    link = models.URLField(blank=True)
-    min_price = models.DecimalField("Minimal price of staying per day(in soms)", max_digits=20, decimal_places=2)
-    working_hours = models.TextField("Working hours")
-
+    link = models.URLField(blank=True, help_text="Put your link here")
+    min_price = models.DecimalField(help_text="Minimal price of staying per day(in soms)", max_digits=20, decimal_places=2)
+    working_hours = models.DecimalField("Minimal price of staying per day (in soms)", max_digits=20, decimal_places=2, help_text="How much it costs to stay here?")
     class Meta:
         verbose_name = "Hotel"
 

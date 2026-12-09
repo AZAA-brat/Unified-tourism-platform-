@@ -14,11 +14,19 @@ INSTALLED_APPS = [
     'accommodations',
     'services',
     'rest_framework',
-    'rest_framework_simplejwt'
+    'rest_framework_simplejwt',
+    'drf_spectacular'
 ]
 REST_FRAMEWORK = {
 'DEFAULT_AUTHENTICATION_CLASSES': ['rest_framework_simplejwt.authentication.JWTAuthentication'],
 'DEFAULT_PERMISSION_CLASSES': ['rest_framework.permissions.AllowAny'],
+"DEFAULT_SCHEMA_CLASS":
+"drf_spectacular.openapi.AutoSchema",
+}
+SPECTACULAR_SETTINGS = {
+"TITLE": "Tourism API",
+"DESCRIPTION": "Backend of tourism platform",
+"VERSION": "1.0.0",
 }
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
