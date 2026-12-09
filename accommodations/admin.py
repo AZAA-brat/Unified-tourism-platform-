@@ -21,5 +21,21 @@ class ImageInline(admin.TabularInline):
 class HotelAdmin(admin.ModelAdmin):
     inlines = [AddressInline, PhoneInline, ImageInline]
 
-admin.site.register(Hotel, HotelAdmin)
+@admin.register(Hotel)
+class HotelAdmin(admin.ModelAdmin):
+    list_display = ("region", "name", "email", "working_hours", "min_price", "price_sum", "is_cheap")
+    list_filter = ("region", "name", "min_price")
+    search_fields = ("region", "name", "min_price")
+    list_editable = ("min_price",)
+    list_per_page = 25
+    save_on_top = True
+
+    @admin.display(description="price", ordering="min_price")
+    def price_sum(self, obj):
+        return f"{obj.min_price:,} soms".replace(",", " ")
+
+    @admin.display(description="Cheap hotels", boolean=True)
+    def is_cheap(self, obj):
+        return obj.min_price < 1_000_000
+
 admin.site.register(Region)
